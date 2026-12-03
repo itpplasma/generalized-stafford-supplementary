@@ -1,6 +1,6 @@
 {
 "schema": 1,
-"formal_commit": "dd9447beb20b889a158a74fdb9328f99a774a994",
+"formal_commit": "66ec5e3356a094dc0c0798a72d9fcfb709667537",
 "compared": [
 "GeneralizedStaffordChallenge.fixedIdeal",
 "GeneralizedStaffordChallenge.fixedAnchor",
@@ -50,7 +50,9 @@
 "keys": [
 "step:descent"
 ],
-"leaves": [],
+"leaves": [
+"deviation"
+],
 "cites": [],
 "helpers": {
 "GeneralizedStafford.eq_top_of_small_zero": {
@@ -185,7 +187,8 @@
 },
 "lem:stability": {
 "keys": [
-"lem:central"
+"lem:central",
+"lem:unit"
 ],
 "leaves": [
 "germ",
@@ -198,26 +201,12 @@
 "lem:schur",
 "prop:critical"
 ],
-"helpers": {
-"GeneralizedStafford.GermTest.noetherian": {
-"keys": [],
-"leaves": []
-},
-"GeneralizedStafford.GermTest.bounded": {
-"keys": [],
-"leaves": []
-},
-"GeneralizedStafford.test_pencil_identity": {
-"keys": [],
-"leaves": [
-"germ"
-]
-}
-}
+"helpers": {}
 },
 "lem:select": {
 "keys": [
 "lem:central",
+"lem:unit",
 "step:select-steps-1-2"
 ],
 "leaves": [
@@ -233,35 +222,11 @@
 "thm:goldie"
 ],
 "helpers": {
-"GeneralizedStafford.GermTest.epic": {
-"keys": [],
-"leaves": []
-},
-"GeneralizedStafford.GermTest.noetherian": {
-"keys": [],
-"leaves": []
-},
-"GeneralizedStafford.GermTest.bounded": {
-"keys": [],
-"leaves": []
-},
-"GeneralizedStafford.GermTest.tail_reg": {
-"keys": [],
-"leaves": []
-},
-"GeneralizedStafford.GermTest.torsion": {
-"keys": [],
-"leaves": []
-},
-"GeneralizedStafford.exists_affine_germ_tests": {
+"GeneralizedStafford.exists_affine_source_of_goldie": {
 "keys": [
-"lem:central",
 "step:select-steps-1-2"
 ],
-"leaves": [
-"germ",
-"goldie"
-]
+"leaves": []
 }
 }
 },
@@ -589,27 +554,16 @@
 "step:descent": {
 "keys": [
 "lem:select",
-"lem:stability",
-"lem:unit"
+"lem:stability"
 ],
 "leaves": [
 "deviation",
-"germ",
 "goldie"
 ],
 "cites": [
-"prop:critical",
 "thm:goldie"
 ],
 "helpers": {
-"GeneralizedStafford.unitTest_satisfied_iff": {
-"keys": [
-"lem:unit"
-],
-"leaves": [
-"germ"
-]
-},
 "GeneralizedStafford.mul_mem_sup_pencil": {
 "keys": [],
 "leaves": []
@@ -617,12 +571,6 @@
 "GeneralizedStafford.affine_update": {
 "keys": [],
 "leaves": []
-},
-"GeneralizedStafford.test_pencil_identity": {
-"keys": [],
-"leaves": [
-"germ"
-]
 }
 }
 },
@@ -1191,215 +1139,10 @@
 "kind": "theorem",
 "uses": []
 },
-"GeneralizedStafford.GermTest.Satisfied": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.level",
-"GeneralizedStafford.GermTest.module",
-"GeneralizedStafford.GermTest.offset",
-"GeneralizedStafford.GermTest.q",
-"GeneralizedStafford.GermTest.tail"
-]
-},
-"GeneralizedStafford.GermTest.Target": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": []
-},
-"GeneralizedStafford.GermTest.addCommGroup": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.Target"
-]
-},
-"GeneralizedStafford.GermTest.bounded": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.level",
-"GeneralizedStafford.GermTest.module"
-]
-},
-"GeneralizedStafford.GermTest.casesOn": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": []
-},
-"GeneralizedStafford.GermTest.ctorIdx": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": []
-},
-"GeneralizedStafford.GermTest.epic": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.level",
-"GeneralizedStafford.GermTest.module",
-"GeneralizedStafford.GermTest.q"
-]
-},
-"GeneralizedStafford.GermTest.exists_affine_satisfied": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.Satisfied",
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.bounded",
-"GeneralizedStafford.GermTest.epic",
-"GeneralizedStafford.GermTest.level",
-"GeneralizedStafford.GermTest.module",
-"GeneralizedStafford.GermTest.noetherian",
-"GeneralizedStafford.GermTest.offset",
-"GeneralizedStafford.GermTest.q",
-"GeneralizedStafford.GermTest.tail",
-"GeneralizedStafford.GermTest.tail_reg",
-"GeneralizedStafford.GermTest.torsion",
-"GeneralizedStafford.exists_affine_epic_tests"
-]
-},
-"GeneralizedStafford.GermTest.level": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": []
-},
-"GeneralizedStafford.GermTest.mk.inj": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.mk.noConfusion"
-]
-},
-"GeneralizedStafford.GermTest.mk.injEq": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.mk.inj"
-]
-},
-"GeneralizedStafford.GermTest.mk.noConfusion": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.noConfusion"
-]
-},
-"GeneralizedStafford.GermTest.mk.sizeOf_spec": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": []
-},
-"GeneralizedStafford.GermTest.module": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup"
-]
-},
-"GeneralizedStafford.GermTest.noConfusion": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.casesOn",
-"GeneralizedStafford.GermTest.noConfusionType"
-]
-},
-"GeneralizedStafford.GermTest.noConfusionType": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.casesOn"
-]
-},
-"GeneralizedStafford.GermTest.noetherian": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.module"
-]
-},
-"GeneralizedStafford.GermTest.offset": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.level",
-"GeneralizedStafford.GermTest.module"
-]
-},
-"GeneralizedStafford.GermTest.pencil_finite": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.Satisfied",
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.bounded",
-"GeneralizedStafford.GermTest.level",
-"GeneralizedStafford.GermTest.module",
-"GeneralizedStafford.GermTest.noetherian",
-"GeneralizedStafford.GermTest.offset",
-"GeneralizedStafford.GermTest.q",
-"GeneralizedStafford.GermTest.tail",
-"GeneralizedStafford.germ_pencil_finite",
-"GeneralizedStafford.test_pencil_identity"
-]
-},
-"GeneralizedStafford.GermTest.q": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.level",
-"GeneralizedStafford.GermTest.module"
-]
-},
-"GeneralizedStafford.GermTest.recOn": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": []
-},
-"GeneralizedStafford.GermTest.tail": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": []
-},
-"GeneralizedStafford.GermTest.tail_reg": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.tail"
-]
-},
-"GeneralizedStafford.GermTest.torsion": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.Target",
-"GeneralizedStafford.GermTest.addCommGroup",
-"GeneralizedStafford.GermTest.module"
-]
-},
 "GeneralizedStafford.IdealBound": {
 "module": "GeneralizedStafford.Descent",
 "kind": "def",
-"uses": [
-"GeneralizedStafford.GermTest.Satisfied"
-]
+"uses": []
 },
 "GeneralizedStafford.PrincipalQuotientsFinite": {
 "module": "GeneralizedStafford.Basic",
@@ -1679,20 +1422,14 @@
 "kind": "theorem",
 "uses": []
 },
-"GeneralizedStafford.exists_affine_epic_tests": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.exists_affine_germ_tests"
-]
-},
-"GeneralizedStafford.exists_affine_germ_tests": {
+"GeneralizedStafford.exists_affine_drop": {
 "module": "GeneralizedStafford.Germs",
 "kind": "theorem",
 "uses": [
 "GeneralizedStafford.exists_affine_source_of_goldie",
 "GeneralizedStafford.oppositeCentralField",
-"GeneralizedStafford.section_central_scalar"
+"GeneralizedStafford.section_central_scalar",
+"GeneralizedStafford.smul_mkQ_epic_iff"
 ]
 },
 "GeneralizedStafford.exists_affine_source_of_goldie": {
@@ -1765,7 +1502,6 @@
 "module": "GeneralizedStafford.TheoremA",
 "kind": "theorem",
 "uses": [
-"GeneralizedStafford.GermTest.Satisfied",
 "GeneralizedStafford.eq_top_of_small_zero",
 "GeneralizedStafford.idealBound_zero"
 ]
@@ -1790,25 +1526,18 @@
 "module": "GeneralizedStafford.Descent",
 "kind": "theorem",
 "uses": [
-"GeneralizedStafford.GermTest.Satisfied",
-"GeneralizedStafford.GermTest.exists_affine_satisfied",
-"GeneralizedStafford.IdealBound"
+"GeneralizedStafford.IdealBound",
+"GeneralizedStafford.exists_affine_drop"
 ]
 },
 "GeneralizedStafford.idealBound_step": {
 "module": "GeneralizedStafford.Descent",
 "kind": "theorem",
 "uses": [
-"GeneralizedStafford.GermTest.Satisfied",
-"GeneralizedStafford.GermTest.pencil_finite",
 "GeneralizedStafford.IdealBound",
 "GeneralizedStafford.affine_update",
-"GeneralizedStafford.germ_pencil_finite",
 "GeneralizedStafford.mul_mem_sup_pencil",
-"GeneralizedStafford.smul_mkQ_epic_iff",
-"GeneralizedStafford.test_pencil_identity",
-"GeneralizedStafford.unitTest",
-"GeneralizedStafford.unitTest_satisfied_iff"
+"GeneralizedStafford.quotient_pencil_finite"
 ]
 },
 "GeneralizedStafford.idealBound_zero": {
@@ -1944,6 +1673,14 @@
 "GeneralizedStafford.principal_quotient_finite_of_omega"
 ]
 },
+"GeneralizedStafford.quotient_pencil_finite": {
+"module": "GeneralizedStafford.Germs",
+"kind": "theorem",
+"uses": [
+"GeneralizedStafford.germ_pencil_finite",
+"GeneralizedStafford.smul_mkQ_epic_iff"
+]
+},
 "GeneralizedStafford.quotient_section_epic_iff": {
 "module": "GeneralizedStafford.Germs",
 "kind": "theorem",
@@ -2001,11 +1738,6 @@
 "GeneralizedStafford.rightOfLeft"
 ]
 },
-"GeneralizedStafford.test_pencil_identity": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": []
-},
 "GeneralizedStafford.twoGeneratedLeft_of_right": {
 "module": "GeneralizedStafford.Opposite",
 "kind": "theorem",
@@ -2028,20 +1760,6 @@
 "GeneralizedStafford.PrincipalQuotientsFinite",
 "GeneralizedStafford.prescribed_cyclic_of_hAll",
 "GeneralizedStafford.principalRightIdeal_le"
-]
-},
-"GeneralizedStafford.unitTest": {
-"module": "GeneralizedStafford.Germs",
-"kind": "def",
-"uses": []
-},
-"GeneralizedStafford.unitTest_satisfied_iff": {
-"module": "GeneralizedStafford.Germs",
-"kind": "theorem",
-"uses": [
-"GeneralizedStafford.GermTest.Satisfied",
-"GeneralizedStafford.smul_mkQ_epic_iff",
-"GeneralizedStafford.unitTest"
 ]
 },
 "GeneralizedStaffordChallenge.CorollaryBFixedAnchorStatement": {
@@ -3996,85 +3714,9 @@
 "GeneralizedStafford.DifferentialOperators",
 245
 ],
-"GeneralizedStafford.GermTest.Satisfied": [
-"GeneralizedStafford.Germs",
-296
-],
-"GeneralizedStafford.GermTest.Target": [
-"GeneralizedStafford.Germs",
-271
-],
-"GeneralizedStafford.GermTest.addCommGroup": [
-"GeneralizedStafford.Germs",
-272
-],
-"GeneralizedStafford.GermTest.bounded": [
-"GeneralizedStafford.Germs",
-276
-],
-"GeneralizedStafford.GermTest.casesOn": [
-"GeneralizedStafford.Germs",
-264
-],
-"GeneralizedStafford.GermTest.epic": [
-"GeneralizedStafford.Germs",
-284
-],
-"GeneralizedStafford.GermTest.exists_affine_satisfied": [
-"GeneralizedStafford.Germs",
-416
-],
-"GeneralizedStafford.GermTest.level": [
-"GeneralizedStafford.Germs",
-269
-],
-"GeneralizedStafford.GermTest.mk.noConfusion": [
-"GeneralizedStafford.Germs",
-267
-],
-"GeneralizedStafford.GermTest.module": [
-"GeneralizedStafford.Germs",
-273
-],
-"GeneralizedStafford.GermTest.noConfusion": [
-"GeneralizedStafford.Germs",
-264
-],
-"GeneralizedStafford.GermTest.noetherian": [
-"GeneralizedStafford.Germs",
-274
-],
-"GeneralizedStafford.GermTest.offset": [
-"GeneralizedStafford.Germs",
-282
-],
-"GeneralizedStafford.GermTest.pencil_finite": [
-"GeneralizedStafford.Germs",
-404
-],
-"GeneralizedStafford.GermTest.q": [
-"GeneralizedStafford.Germs",
-280
-],
-"GeneralizedStafford.GermTest.recOn": [
-"GeneralizedStafford.Germs",
-264
-],
-"GeneralizedStafford.GermTest.tail": [
-"GeneralizedStafford.Germs",
-286
-],
-"GeneralizedStafford.GermTest.tail_reg": [
-"GeneralizedStafford.Germs",
-288
-],
-"GeneralizedStafford.GermTest.torsion": [
-"GeneralizedStafford.Germs",
-278
-],
 "GeneralizedStafford.IdealBound": [
 "GeneralizedStafford.Descent",
-38
+39
 ],
 "GeneralizedStafford.PrincipalQuotientsFinite": [
 "GeneralizedStafford.Basic",
@@ -4166,7 +3808,7 @@
 ],
 "GeneralizedStafford.affine_update": [
 "GeneralizedStafford.Descent",
-64
+69
 ],
 "GeneralizedStafford.cyclicMap": [
 "GeneralizedStafford.Basic",
@@ -4210,19 +3852,15 @@
 ],
 "GeneralizedStafford.exists_affine_direction_of_goldie": [
 "GeneralizedStafford.Germs",
-187
+200
 ],
-"GeneralizedStafford.exists_affine_epic_tests": [
+"GeneralizedStafford.exists_affine_drop": [
 "GeneralizedStafford.Germs",
-353
-],
-"GeneralizedStafford.exists_affine_germ_tests": [
-"GeneralizedStafford.Germs",
-311
+272
 ],
 "GeneralizedStafford.exists_affine_source_of_goldie": [
 "GeneralizedStafford.Germs",
-240
+249
 ],
 "GeneralizedStafford.filtered_fixedIdeal": [
 "GeneralizedStafford.Filtered",
@@ -4246,7 +3884,7 @@
 ],
 "GeneralizedStafford.fixed_anchor": [
 "GeneralizedStafford.TheoremA",
-42
+44
 ],
 "GeneralizedStafford.fixed_anchor_of_devLE_omega": [
 "GeneralizedStafford.CorollaryB",
@@ -4262,19 +3900,19 @@
 ],
 "GeneralizedStafford.germ_pencil_finite": [
 "GeneralizedStafford.Germs",
-129
+124
 ],
 "GeneralizedStafford.idealBound_initial": [
 "GeneralizedStafford.Descent",
-74
+79
 ],
 "GeneralizedStafford.idealBound_step": [
 "GeneralizedStafford.Descent",
-85
+89
 ],
 "GeneralizedStafford.idealBound_zero": [
 "GeneralizedStafford.Descent",
-166
+148
 ],
 "GeneralizedStafford.leftToRight": [
 "GeneralizedStafford.Opposite",
@@ -4294,11 +3932,11 @@
 ],
 "GeneralizedStafford.mul_mem_sup_pencil": [
 "GeneralizedStafford.Descent",
-46
+51
 ],
 "GeneralizedStafford.oppositeCentralField": [
 "GeneralizedStafford.Germs",
-52
+47
 ],
 "GeneralizedStafford.prescribedCyclicLeft_of_right": [
 "GeneralizedStafford.Opposite",
@@ -4344,9 +3982,13 @@
 "GeneralizedStafford.CorollaryB",
 46
 ],
+"GeneralizedStafford.quotient_pencil_finite": [
+"GeneralizedStafford.Germs",
+164
+],
 "GeneralizedStafford.quotient_section_epic_iff": [
 "GeneralizedStafford.Germs",
-94
+89
 ],
 "GeneralizedStafford.range_cyclicMap": [
 "GeneralizedStafford.Basic",
@@ -4366,11 +4008,11 @@
 ],
 "GeneralizedStafford.section_central_scalar": [
 "GeneralizedStafford.Germs",
-57
+52
 ],
 "GeneralizedStafford.smul_mkQ_epic_iff": [
 "GeneralizedStafford.Germs",
-107
+102
 ],
 "GeneralizedStafford.span_pair_eq_span_affine": [
 "GeneralizedStafford.Modules",
@@ -4379,10 +4021,6 @@
 "GeneralizedStafford.span_rightOfLeft": [
 "GeneralizedStafford.Opposite",
 136
-],
-"GeneralizedStafford.test_pencil_identity": [
-"GeneralizedStafford.Germs",
-394
 ],
 "GeneralizedStafford.twoGeneratedLeft_of_right": [
 "GeneralizedStafford.Opposite",
@@ -4395,14 +4033,6 @@
 "GeneralizedStafford.two_generated_prescribed": [
 "GeneralizedStafford.Modules",
 203
-],
-"GeneralizedStafford.unitTest": [
-"GeneralizedStafford.Germs",
-429
-],
-"GeneralizedStafford.unitTest_satisfied_iff": [
-"GeneralizedStafford.Germs",
-444
 ],
 "GeneralizedStaffordChallenge.CorollaryBFixedAnchorStatement": [
 "GeneralizedStafford.Challenge.Transport",

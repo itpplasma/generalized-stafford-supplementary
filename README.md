@@ -4,10 +4,10 @@ A reader's guide to the paper "Stafford's identity over simple Noetherian
 rings with infinite centre" and its Lean 4 formalization, for referees who know
 ring theory but not Lean. It is generated from the paper
 [itpplasma/generalized-stafford-paper](https://github.com/itpplasma/generalized-stafford-paper)
-at commit 1ddc1697376d63035de90fdcfd1c3047ab117847, its statement map, and the
+at commit e10b66b587cf363be40220fc51e790470583b43c, its statement map, and the
 formal proof
 [itpplasma/generalized-stafford-formal](https://github.com/itpplasma/generalized-stafford-formal)
-at commit dd9447beb20b889a158a74fdb9328f99a774a994, with
+at commit 66ec5e3356a094dc0c0798a72d9fcfb709667537, with
 [AlgebraicAnalysis](https://github.com/itpplasma/algebraic-analysis) at
 22b3946c0cfc13960cd238319acea76ae0d5f168.
 

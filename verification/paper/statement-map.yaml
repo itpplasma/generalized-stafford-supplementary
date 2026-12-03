@@ -23,7 +23,7 @@
 # until the statement is formalized.
 
 formal_repository: itpplasma/generalized-stafford-formal
-pin: dd9447beb20b889a158a74fdb9328f99a774a994
+pin: 66ec5e3356a094dc0c0798a72d9fcfb709667537
 
 environments:
   - label: thm:Aprime
@@ -156,17 +156,16 @@ environments:
 
   - label: lem:stability
     kind: lemma
-    title: pencil stability of epic sections and of tests
+    title: pencil stability for a quotient R/J
     library:
+      - {name: GeneralizedStafford.quotient_pencil_finite, sha256: b9201a197b0df201b89922294f2e309e3a105286a43ed7d59e4b747f7ede19c2}
       - {name: GeneralizedStafford.germ_pencil_finite, sha256: 55feb277fc7714b99c4b70148de1106759ad0dbaa954e818015d7d24152c0173}
-      - {name: GeneralizedStafford.GermTest.pencil_finite, sha256: f2dee37f4be35c6f29e7c0ee37a381d7ddbdb2fdcb45ba3a3a6e9b5171ebab5a}
 
   - label: lem:select
     kind: lemma
-    title: simultaneous tests (choosing x + H t)
+    title: one-step dimension drop (choosing x + H t for a right ideal J)
     library:
-      - {name: GeneralizedStafford.GermTest.exists_affine_satisfied, sha256: 9b8791ba47636a82809862631ae7b1b0d4b989eeed2053e506418b934cb35114}
-      - {name: GeneralizedStafford.exists_affine_epic_tests, sha256: 73ee30d21073a3bed75daef556f5b472ae246ab71844ed638fee1a9676699770}
+      - {name: GeneralizedStafford.exists_affine_drop, sha256: 87b30117bf05fa77d18b01e93225d4e5e5aa7c937cf9a45106a4a797f7ee091a}
 
   - label: prop:C1
     kind: proposition
@@ -318,21 +317,21 @@ environments:
 # shows up as a broken mapping.
 proof_steps:
   - step: select
-    title: Lemma select, choice of x + H t satisfying finitely many germ tests
+    title: Lemma select, one-step drop from x + H t for a right ideal J
     library:
-      - {name: GeneralizedStafford.GermTest.exists_affine_satisfied, sha256: 9b8791ba47636a82809862631ae7b1b0d4b989eeed2053e506418b934cb35114}
+      - {name: GeneralizedStafford.exists_affine_drop, sha256: 87b30117bf05fa77d18b01e93225d4e5e5aa7c937cf9a45106a4a797f7ee091a}
   - step: select-steps-1-2
     title: Lemma select, Steps 1 and 2 (an H making every map injective)
     library:
-      - {name: GeneralizedStafford.exists_affine_direction_of_goldie, sha256: 4c9d74cce72da9e7c96f682c1c844925c174781309232be4b0bb245ae906a81d}
+      - {name: GeneralizedStafford.exists_affine_direction_of_goldie, sha256: da456590d9d1b9939446e16bee1653099a4f149dac6206f5d000f466305e2ee3}
   - step: select-step-1
-    title: Lemma select, Step 1 (one H_0 for all pairs, by induction on the pairs)
+    title: Lemma select, Step 1 (one H_0 for all top factors, by induction)
     algebraic_analysis:
       - {name: AlgebraicAnalysis.TorsionEscape.exists_simultaneously_injective, sha256: 23fb1b46ae49a13ecc85c85c4d7e50c9cda684ab7726ec926f1f0f5ea264e95b}
   - step: pencil-stability
-    title: an epic germ v stays epic under v + u c for all but finitely many central c
+    title: Kdim R/(J + fR) < e persists along f + lambda g for all but finitely many central lambda
     library:
-      - {name: GeneralizedStafford.germ_pencil_finite, sha256: 55feb277fc7714b99c4b70148de1106759ad0dbaa954e818015d7d24152c0173}
+      - {name: GeneralizedStafford.quotient_pencil_finite, sha256: b9201a197b0df201b89922294f2e309e3a105286a43ed7d59e4b747f7ede19c2}
   - step: descent-base
     title: proof of Theorem A', base P(N+1)
     library:

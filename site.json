@@ -3,7 +3,7 @@
   "subtitle": "Affine generation over simple Noetherian rings with infinite centre: the formal proof",
   "formal": {
     "repo": "itpplasma/generalized-stafford-formal",
-    "commit": "dd9447beb20b889a158a74fdb9328f99a774a994",
+    "commit": "66ec5e3356a094dc0c0798a72d9fcfb709667537",
     "label": "generalized-stafford-formal",
     "pages": "sources/formal",
     "lean_state": [
@@ -42,9 +42,9 @@
     "comparator": "comparator.json",
     "verification_record": {
       "path": "docs/verification.md",
-      "commit": "56483d3487b5a49f083ba96214ace3494f1fea90",
-      "section": "Verification record: module-system port",
-      "note": "The record of the pinned commit is committed in a later commit, which changes no Lean file."
+      "commit": "66ec5e3356a094dc0c0798a72d9fcfb709667537",
+      "section": "",
+      "note": "Verification document of the pinned formal commit."
     }
   },
   "library": {
@@ -143,7 +143,7 @@
   },
   "paper": {
     "repo": "itpplasma/generalized-stafford-paper",
-    "commit": "1ddc1697376d63035de90fdcfd1c3047ab117847",
+    "commit": "e10b66b587cf363be40220fc51e790470583b43c",
     "map": "statement-map.yaml",
     "katex": "0.16.22",
     "attributions": [

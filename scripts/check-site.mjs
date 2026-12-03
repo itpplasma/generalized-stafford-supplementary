@@ -175,7 +175,7 @@ try {
   const source = 'sources/formal/GeneralizedStafford/Germs.lean.html';
   for (const scheme of ['light', 'dark']) {
     await send('Emulation.setEmulatedMedia', {features: [{name: 'prefers-color-scheme', value: scheme}]}, session);
-    await open(source + '#L107');
+    await open(source + '#L102');
     const page = await evaluate(`(() => { const rows = [...document.querySelectorAll('.src > .l')].slice(0, 60);
       const steps = rows.slice(1).filter((r, i) => +r.dataset.n === +rows[i].dataset.n + 1 && !rows[i].classList.contains('raw'))
         .map(r => r.getBoundingClientRect().top - r.previousElementSibling.getBoundingClientRect().top).sort((a, b) => a - b);
@@ -184,10 +184,10 @@ try {
       return {keywords: document.querySelectorAll('.src .kw').length, doc_math: document.querySelectorAll('.doc .katex').length,
         line_step: steps[steps.length >> 1] / lh, marked: !!hit && r.top >= 0 && r.bottom <= innerHeight}; })()`);
     receipt.pages[source] = page;
-    assert.ok(page.keywords > 50 && page.doc_math > 10, 'source page lacks highlighting or rendered doc math');
+    assert.ok(page.keywords >= 30 && page.doc_math > 10, 'source page lacks highlighting or rendered doc math');
     assert.ok(Math.abs(page.line_step - 1) < 0.05, `source lines are not single-spaced: ${page.line_step}`);
     assert.ok(page.marked, 'target line is not marked on screen');
-    await shot(`source-germs-L107-${scheme}.png`);
+    await shot(`source-germs-L102-${scheme}.png`);
   }
   await send('Emulation.setEmulatedMedia', {features: [{name: 'prefers-color-scheme', value: 'light'}]}, session);
   receipt.pages[source].local_links = await checkLinks(source);

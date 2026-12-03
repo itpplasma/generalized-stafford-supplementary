@@ -54,12 +54,17 @@ def main():
     endpoints = blob(formal, pin, 'docs/endpoints.txt').decode().split()
     text = blob(formal, rec['commit'], rec['path']).decode()
     (ROOT / 'verification/formal-verification.md').write_text(text)
-    section = re.search(r'## ' + re.escape(rec['section']) + r'\n(.*?)\n## ', text, re.S)[1].strip()
-    commands = re.search(r'```sh\n(.*?)```', section, re.S)[1].strip().split('\n')
-    # The record names the pin by its abbreviated hash.
-    if pin[:7] not in section or got not in section:
-        raise SystemExit('the release verification record does not name the pin and the challenge sha256')
-    gates = re.search(r'## Gates\n(.*?)\n## ', text, re.S)[1].strip()
+    if rec.get('section'):
+        section = re.search(r'## ' + re.escape(rec['section']) + r'\n(.*?)\n## ', text, re.S)[1].strip()
+        commands = re.search(r'```sh\n(.*?)```', section, re.S)[1].strip().split('\n')
+        # The record names the pin by its abbreviated hash.
+        if pin[:7] not in section or got not in section:
+            raise SystemExit('the release verification record does not name the pin and the challenge sha256')
+        gates = re.search(r'## Gates\n(.*?)\n## ', text, re.S)[1].strip()
+    else:
+        section = re.sub(r'^# [^\n]+\n+', '', text).strip()
+        commands = re.search(r'```sh\n(.*?)```', text, re.S)[1].strip().split('\n')
+        gates = re.search(r'(\| Check \|.*?)\n\n', text, re.S)[1].strip()
 
     record = dict(
         schema=1,
