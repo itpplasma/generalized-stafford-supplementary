@@ -143,7 +143,7 @@
   },
   "paper": {
     "repo": "itpplasma/generalized-stafford-paper",
-    "commit": "e8b82161d2429760fd459c99bbe0db4cc7d5328d",
+    "commit": "5f4d08f2e4181a348954c94d1225ed804b8bcf9e",
     "map": "statement-map.yaml",
     "katex": "0.16.22",
     "attributions": [

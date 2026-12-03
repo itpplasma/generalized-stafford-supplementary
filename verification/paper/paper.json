@@ -1,11 +1,11 @@
 {
 "schema": 1,
 "repo": "itpplasma/generalized-stafford-paper",
-"commit": "e8b82161d2429760fd459c99bbe0db4cc7d5328d",
-"commit_date": "2026-12-03T05:38:14+01:00",
+"commit": "5f4d08f2e4181a348954c94d1225ed804b8bcf9e",
+"commit_date": "2026-12-03T06:56:06+01:00",
 "pdf": {
 "path": "paper/main.pdf",
-"sha256": "093a786853171040f5aa9db8b69f2b092ed05eaa3d583e3c62a3c8ccd51d4b43",
+"sha256": "99434001e5cf5a3032f8e62b5b28a637df7afc2bd96d8c0d7dd036ea2ab688df",
 "pages": 19
 },
 "katex": "0.16.22",
